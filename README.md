@@ -59,7 +59,7 @@ KSPack can also be used directly from a CDN without installing it through npm.
 ```html
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/@kraft.stitch/basspack/css-pack.min.css"
+  href="https://cdn.jsdelivr.net/npm/@kraft.stitch/basspack/css-pack.min.css"
 />
 ```
 
