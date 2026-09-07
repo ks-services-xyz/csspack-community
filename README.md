@@ -114,7 +114,7 @@ KSPack utilities can be combined to build layouts without writing custom CSS for
 
 For detailed documentation, utility references, examples, and usage guidelines, visit the KSPack community repository:
 
-👉 **[KSPack Documentation](https://github.com/ks-services-xyz/kspack-community)**
+👉 **[KSPack Documentation](https://github.com/ks-services-xyz/csspack-community)**
 
 ---
 
@@ -124,7 +124,7 @@ Found a bug, have a feature idea, or want to suggest an improvement?
 
 Please open an issue in the KSPack community repository.
 
-👉 **[Report an Issue or Request a Feature](https://github.com/ks-services-xyz/kspack-community/issues)**
+👉 **[Report an Issue or Request a Feature](https://github.com/ks-services-xyz/csspack-community/issues)**
 
 You can use GitHub Issues for:
 
@@ -151,7 +151,7 @@ If you would like to contribute to KSPack:
 
 Please check the community repository for contribution guidelines.
 
-👉 **[Contribute to KSPack](https://github.com/ks-services-xyz/kspack-community)**
+👉 **[Contribute to KSPack](https://github.com/ks-services-xyz/csspack-community)**
 
 ---
 
