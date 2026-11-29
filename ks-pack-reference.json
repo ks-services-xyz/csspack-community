@@ -1,0 +1,755 @@
+{
+  "name": "KS CSS Pack",
+  "description": "A utility-first CSS pack built on CSS Custom Properties (design tokens). All classes consume variables defined in base_variable.css. Organised into modules: alignment, border, cursor, icon, inherit, margin, padding, position, scrollbar, size, typography, and util.",
+  "entryFile": "css/css-pack.min.css",
+  "sourceFile": "css/pack.css",
+  "variablesFile": "css/base_variable.css",
+  "designTokens": {
+    "description": "CSS Custom Properties defined in :root inside base_variable.css. All utility classes consume these tokens.",
+    "spacing": {
+      "description": "Base spacing scale. margin, padding and gap tokens alias these values.",
+      "space": {
+        "--space-0": "0",
+        "--space-1": "4px",
+        "--space-2": "8px",
+        "--space-3": "16px",
+        "--space-4": "24px",
+        "--space-5": "32px"
+      },
+      "margin": {
+        "--margin-0": "var(--space-0)",
+        "--margin-xs": "var(--space-1)",
+        "--margin-sm": "var(--space-2)",
+        "--margin-md": "var(--space-3)",
+        "--margin-lg": "var(--space-4)",
+        "--margin-xl": "var(--space-5)"
+      },
+      "padding": {
+        "--padding-0": "var(--space-0)",
+        "--padding-xs": "var(--space-1)",
+        "--padding-sm": "var(--space-2)",
+        "--padding-md": "var(--space-3)",
+        "--padding-lg": "var(--space-4)",
+        "--padding-xl": "var(--space-5)"
+      },
+      "gap": {
+        "--gap-0": "var(--space-0)",
+        "--gap-xs": "var(--space-1)",
+        "--gap-sm": "var(--space-2)",
+        "--gap-md": "var(--space-3)",
+        "--gap-lg": "var(--space-4)",
+        "--gap-xl": "var(--space-5)"
+      },
+      "inset": {
+        "--inset-0": "0px",
+        "--inset-xs": "4px",
+        "--inset-sm": "8px",
+        "--inset-md": "16px",
+        "--inset-lg": "24px",
+        "--inset-xl": "32px",
+        "--inset-2xl": "48px",
+        "--inset-full": "100%",
+        "--inset-auto": "auto"
+      }
+    },
+    "border": {
+      "width": {
+        "--border-width-sm": "1px",
+        "--border-width-md": "2px",
+        "--border-width-lg": "4px"
+      },
+      "radius": {
+        "--border-radius-xs": "2px",
+        "--border-radius-sm": "4px",
+        "--border-radius-md": "8px",
+        "--border-radius-lg": "16px",
+        "--border-radius-full": "9999px"
+      },
+      "style": {
+        "--border-style-default": "solid"
+      }
+    },
+    "typography": {
+      "fontSize": {
+        "--font-size-xs": "0.75rem  (12px)",
+        "--font-size-sm": "0.875rem (14px)",
+        "--font-size-base": "1rem     (16px)",
+        "--font-size-md": "1.125rem (18px)",
+        "--font-size-lg": "1.25rem  (20px)",
+        "--font-size-xl": "1.5rem   (24px)",
+        "--font-size-2xl": "2rem     (32px)",
+        "--font-size-3xl": "3rem     (48px)"
+      },
+      "fontWeight": {
+        "--font-weight-100": 100,
+        "--font-weight-200": 200,
+        "--font-weight-300": 300,
+        "--font-weight-400": 400,
+        "--font-weight-500": 500,
+        "--font-weight-600": 600,
+        "--font-weight-700": 700,
+        "--font-weight-800": 800,
+        "--font-weight-900": 900
+      }
+    },
+    "zIndex": {
+      "--z-behind": -1,
+      "--z-base": 0,
+      "--z-raised": 10,
+      "--z-dropdown": 100,
+      "--z-sticky": 200,
+      "--z-overlay": 300,
+      "--z-modal": 400,
+      "--z-toast": 500,
+      "--z-tooltip": 600,
+      "--z-top": 9999
+    },
+    "scrollbar": {
+      "--scrollbar-width-sm": "4px",
+      "--scrollbar-width-md": "8px",
+      "--scrollbar-width-lg": "12px",
+      "--scrollbar-radius": "9999px"
+    }
+  },
+  "modules": {
+    "border": {
+      "file": "css/border/border.css",
+      "description": "Border width, side-specific borders, border-radius, and border-style utilities.",
+      "classes": {
+        "width": {
+          ".border-0": "0 — removes border width",
+          ".border": "1px solid (sm) — all sides",
+          ".border-md": "2px solid (md) — all sides",
+          ".border-lg": "4px solid (lg) — all sides"
+        },
+        "sides": {
+          ".border-t": "1px solid — top only",
+          ".border-b": "1px solid — bottom only",
+          ".border-l": "1px solid — left only",
+          ".border-r": "1px solid — right only"
+        },
+        "radius": {
+          ".rounded-0": "0 — square corners",
+          ".rounded-xs": "2px",
+          ".rounded-sm": "4px",
+          ".rounded-md": "8px",
+          ".rounded-lg": "16px",
+          ".rounded-full": "9999px — pill / circle"
+        },
+        "style": {
+          ".border-solid": "solid",
+          ".border-dashed": "dashed",
+          ".border-dotted": "dotted",
+          ".border-none": "removes border entirely"
+        }
+      }
+    },
+    "typography": {
+      "file": "css/typography/typography.css",
+      "description": "Font size, font weight, text alignment, text transform, line height, letter spacing, text decoration, overflow, word-break, and line-clamp utilities.",
+      "classes": {
+        "fontSize": {
+          ".text-xs": "12px",
+          ".text-sm": "14px",
+          ".text-base": "16px",
+          ".text-md": "18px",
+          ".text-lg": "20px",
+          ".text-xl": "24px",
+          ".text-2xl": "32px",
+          ".text-3xl": "48px"
+        },
+        "fontWeight": {
+          ".f100": "100 — Thin",
+          ".f200": "200 — ExtraLight",
+          ".f300": "300 — Light",
+          ".f400": "400 — Regular",
+          ".f500": "500 — Medium",
+          ".f600": "600 — SemiBold",
+          ".f700": "700 — Bold",
+          ".f800": "800 — ExtraBold",
+          ".f900": "900 — Black"
+        },
+        "textAlign": {
+          ".text-left": "left",
+          ".text-center": "center",
+          ".text-right": "right",
+          ".text-justify": "justify"
+        },
+        "textTransform": {
+          ".uppercase": "uppercase",
+          ".lowercase": "lowercase",
+          ".capitalize": "capitalize",
+          ".normal-case": "none"
+        },
+        "lineHeight": {
+          ".leading-none": "1",
+          ".leading-tight": "1.25",
+          ".leading-snug": "1.375",
+          ".leading-normal": "1.5",
+          ".leading-relaxed": "1.625",
+          ".leading-loose": "2"
+        },
+        "letterSpacing": {
+          ".tracking-tight": "-0.05em",
+          ".tracking-normal": "0",
+          ".tracking-wide": "0.05em",
+          ".tracking-wider": "0.1em",
+          ".tracking-widest": "0.2em"
+        },
+        "textDecoration": {
+          ".underline": "underline",
+          ".line-through": "line-through",
+          ".no-underline": "none"
+        },
+        "overflow": {
+          ".ellipsis": "Single-line truncation with '...' (overflow:hidden, white-space:nowrap, text-overflow:ellipsis)",
+          ".nowrap": "Keeps text on one line — no truncation",
+          ".wrap": "Allows normal wrapping (white-space:normal)"
+        },
+        "wordBreak": {
+          ".break-words": "overflow-wrap:break-word + word-break:break-word",
+          ".break-all": "word-break: break-all",
+          ".break-normal": "overflow-wrap:normal + word-break:normal"
+        },
+        "lineClamp": {
+          ".line-clamp-2": "Truncates to 2 lines with \"...\"",
+          ".line-clamp-3": "Truncates to 3 lines with \"...\""
+        }
+      }
+    },
+    "margin": {
+      "file": "css/margin/margin.css",
+      "description": "Margin utilities for all sides, individual sides, horizontal (x), and vertical (y) axes. Scale: 0 | xs(4px) | sm(8px) | md(16px) | lg(24px) | xl(32px) | auto.",
+      "scale": {
+        "0": "0px",
+        "xs": "4px",
+        "sm": "8px",
+        "md": "16px",
+        "lg": "24px",
+        "xl": "32px",
+        "auto": "auto"
+      },
+      "classes": {
+        "all": [".m-0", ".m-xs", ".m-sm", ".m-md", ".m-lg", ".m-xl", ".m-auto"],
+        "top": [".mt-0", ".mt-xs", ".mt-sm", ".mt-md", ".mt-lg", ".mt-xl", ".mt-auto"],
+        "bottom": [".mb-0", ".mb-xs", ".mb-sm", ".mb-md", ".mb-lg", ".mb-xl", ".mb-auto"],
+        "left": [".ml-0", ".ml-xs", ".ml-sm", ".ml-md", ".ml-lg", ".ml-xl", ".ml-auto"],
+        "right": [".mr-0", ".mr-xs", ".mr-sm", ".mr-md", ".mr-lg", ".mr-xl", ".mr-auto"],
+        "x (left+right)": [".mx-0", ".mx-xs", ".mx-sm", ".mx-md", ".mx-lg", ".mx-xl", ".mx-auto"],
+        "y (top+bottom)": [".my-0", ".my-xs", ".my-sm", ".my-md", ".my-lg", ".my-xl", ".my-auto"]
+      }
+    },
+    "padding": {
+      "file": "css/padding/padding.css",
+      "description": "Padding utilities for all sides, individual sides, horizontal (x), and vertical (y) axes. Scale: 0 | xs(4px) | sm(8px) | md(16px) | lg(24px) | xl(32px). No auto — padding cannot be auto in CSS.",
+      "scale": {
+        "0": "0px",
+        "xs": "4px",
+        "sm": "8px",
+        "md": "16px",
+        "lg": "24px",
+        "xl": "32px"
+      },
+      "classes": {
+        "all": [".p-0", ".p-xs", ".p-sm", ".p-md", ".p-lg", ".p-xl"],
+        "top": [".pt-0", ".pt-xs", ".pt-sm", ".pt-md", ".pt-lg", ".pt-xl"],
+        "bottom": [".pb-0", ".pb-xs", ".pb-sm", ".pb-md", ".pb-lg", ".pb-xl"],
+        "left": [".pl-0", ".pl-xs", ".pl-sm", ".pl-md", ".pl-lg", ".pl-xl"],
+        "right": [".pr-0", ".pr-xs", ".pr-sm", ".pr-md", ".pr-lg", ".pr-xl"],
+        "x (left+right)": [".px-0", ".px-xs", ".px-sm", ".px-md", ".px-lg", ".px-xl"],
+        "y (top+bottom)": [".py-0", ".py-xs", ".py-sm", ".py-md", ".py-lg", ".py-xl"]
+      }
+    },
+    "alignment": {
+      "flex": {
+        "file": "css/alignment/flex.css",
+        "description": "Flexbox container and item utilities.",
+        "classes": {
+          "display": {
+            ".flex": "display: flex",
+            ".inline-flex": "display: inline-flex"
+          },
+          "direction": {
+            ".flex-row": "row",
+            ".flex-row-reverse": "row-reverse",
+            ".flex-col": "column",
+            ".flex-col-reverse": "column-reverse"
+          },
+          "wrap": {
+            ".flex-wrap": "wrap",
+            ".flex-nowrap": "nowrap",
+            ".flex-wrap-reverse": "wrap-reverse"
+          },
+          "justifyContent": {
+            ".justify-start": "flex-start",
+            ".justify-end": "flex-end",
+            ".justify-center": "center",
+            ".justify-between": "space-between",
+            ".justify-around": "space-around",
+            ".justify-evenly": "space-evenly"
+          },
+          "alignItems": {
+            ".items-start": "flex-start",
+            ".items-end": "flex-end",
+            ".items-center": "center",
+            ".items-baseline": "baseline",
+            ".items-stretch": "stretch"
+          },
+          "alignSelf": {
+            ".self-start": "flex-start",
+            ".self-end": "flex-end",
+            ".self-center": "center",
+            ".self-stretch": "stretch"
+          },
+          "alignContent": {
+            ".content-start": "flex-start",
+            ".content-end": "flex-end",
+            ".content-center": "center",
+            ".content-between": "space-between",
+            ".content-around": "space-around"
+          },
+          "flexGrowShrinkBasis": {
+            ".flex-1": "flex: 1 1 0%",
+            ".flex-auto": "flex: 1 1 auto",
+            ".flex-none": "flex: none",
+            ".flex-grow": "flex-grow: 1",
+            ".flex-shrink": "flex-shrink: 1",
+            ".flex-shrink-0": "flex-shrink: 0"
+          },
+          "gap": {
+            ".gap-xs": "4px — all directions",
+            ".gap-sm": "8px — all directions",
+            ".gap-md": "16px — all directions",
+            ".gap-lg": "24px — all directions",
+            ".gap-xl": "32px — all directions",
+            ".gap-x-sm": "8px — column-gap only",
+            ".gap-x-md": "16px — column-gap only",
+            ".gap-x-lg": "24px — column-gap only",
+            ".gap-y-sm": "8px — row-gap only",
+            ".gap-y-md": "16px — row-gap only",
+            ".gap-y-lg": "24px — row-gap only"
+          },
+          "combos": {
+            ".flex-center": "display:flex + justify-content:center + align-items:center",
+            ".inline-flex-center": "display:inline-flex + justify-content:center + align-items:center",
+            ".flex-between": "display:flex + justify-content:space-between + align-items:center",
+            ".flex-end": "display:flex + justify-content:flex-end + align-items:center"
+          },
+          "justifySelf": {
+            ".justify-self-auto": "auto",
+            ".justify-self-start": "start",
+            ".justify-self-end": "end",
+            ".justify-self-center": "center",
+            ".justify-self-stretch": "stretch"
+          },
+          "order": {
+            ".order-first": "-9999",
+            ".order-last": "9999",
+            ".order-none": "0",
+            ".order-1": "1",
+            ".order-2": "2",
+            ".order-3": "3",
+            ".order-4": "4",
+            ".order-5": "5",
+            ".order-6": "6"
+          }
+        }
+      },
+      "grid": {
+        "file": "css/alignment/grid.css",
+        "description": "CSS Grid container and item utilities.",
+        "classes": {
+          "display": {
+            ".grid": "display: grid",
+            ".inline-grid": "display: inline-grid"
+          },
+          "templateColumns": {
+            ".grid-cols-1": "repeat(1, minmax(0, 1fr))",
+            ".grid-cols-2": "repeat(2, minmax(0, 1fr))",
+            ".grid-cols-3": "repeat(3, minmax(0, 1fr))",
+            ".grid-cols-4": "repeat(4, minmax(0, 1fr))",
+            ".grid-cols-5": "repeat(5, minmax(0, 1fr))",
+            ".grid-cols-6": "repeat(6, minmax(0, 1fr))",
+            ".grid-cols-7": "repeat(7, minmax(0, 1fr))",
+            ".grid-cols-8": "repeat(8, minmax(0, 1fr))",
+            ".grid-cols-9": "repeat(9, minmax(0, 1fr))",
+            ".grid-cols-10": "repeat(10, minmax(0, 1fr))",
+            ".grid-cols-11": "repeat(11, minmax(0, 1fr))",
+            ".grid-cols-12": "repeat(12, minmax(0, 1fr))"
+          },
+          "templateRows": {
+            ".grid-rows-1": "repeat(1, minmax(0, 1fr))",
+            ".grid-rows-2": "repeat(2, minmax(0, 1fr))",
+            ".grid-rows-3": "repeat(3, minmax(0, 1fr))",
+            ".grid-rows-4": "repeat(4, minmax(0, 1fr))",
+            ".grid-rows-5": "repeat(5, minmax(0, 1fr))",
+            ".grid-rows-6": "repeat(6, minmax(0, 1fr))"
+          },
+          "colSpan": {
+            ".col-span-1": "span 1",
+            ".col-span-2": "span 2",
+            ".col-span-3": "span 3",
+            ".col-span-4": "span 4",
+            ".col-span-6": "span 6",
+            ".col-span-full": "1 / -1 — spans all columns"
+          },
+          "rowSpan": {
+            ".row-span-1": "span 1",
+            ".row-span-2": "span 2",
+            ".row-span-3": "span 3",
+            ".row-span-full": "1 / -1 — spans all rows"
+          },
+          "justifyItems": {
+            ".grid-justify-start": "start",
+            ".grid-justify-end": "end",
+            ".grid-justify-center": "center",
+            ".grid-justify-stretch": "stretch"
+          },
+          "alignItems": {
+            ".grid-items-start": "start",
+            ".grid-items-end": "end",
+            ".grid-items-center": "center",
+            ".grid-items-stretch": "stretch"
+          },
+          "alignContent": {
+            ".grid-content-start": "start",
+            ".grid-content-end": "end",
+            ".grid-content-center": "center",
+            ".grid-content-between": "space-between",
+            ".grid-content-around": "space-around",
+            ".grid-content-evenly": "space-evenly"
+          },
+          "gap": {
+            ".grid-gap-sm": "8px",
+            ".grid-gap-md": "16px",
+            ".grid-gap-lg": "24px",
+            ".grid-gap-xl": "32px",
+            ".grid-gap-x-sm": "8px — column-gap only",
+            ".grid-gap-x-md": "16px — column-gap only",
+            ".grid-gap-x-lg": "24px — column-gap only",
+            ".grid-gap-x-xl": "32px — column-gap only",
+            ".grid-gap-y-sm": "8px — row-gap only",
+            ".grid-gap-y-md": "16px — row-gap only",
+            ".grid-gap-y-lg": "24px — row-gap only",
+            ".grid-gap-y-xl": "32px — row-gap only"
+          },
+          "autoFlow": {
+            ".grid-flow-row": "row",
+            ".grid-flow-col": "column",
+            ".grid-flow-dense": "dense",
+            ".grid-flow-row-dense": "row dense",
+            ".grid-flow-col-dense": "column dense"
+          }
+        }
+      }
+    },
+    "position": {
+      "file": "css/position/position.css",
+      "description": "Position type, top/right/bottom/left/inset offsets, z-index, overflow, display, visibility, float, and common position patterns.",
+      "classes": {
+        "positionType": {
+          ".static": "position: static",
+          ".relative": "position: relative",
+          ".absolute": "position: absolute",
+          ".fixed": "position: fixed",
+          ".sticky": "position: sticky"
+        },
+        "top": {
+          "scale": "0 | xs(4px) | sm(8px) | md(16px) | lg(24px) | xl(32px) | 2xl(48px) | full(100%) | auto",
+          "pattern": ".top-{scale}"
+        },
+        "bottom": {
+          "scale": "0 | xs(4px) | sm(8px) | md(16px) | lg(24px) | xl(32px) | 2xl(48px) | full(100%) | auto",
+          "pattern": ".bottom-{scale}"
+        },
+        "left": {
+          "scale": "0 | xs(4px) | sm(8px) | md(16px) | lg(24px) | xl(32px) | 2xl(48px) | full(100%) | auto",
+          "pattern": ".left-{scale}"
+        },
+        "right": {
+          "scale": "0 | xs(4px) | sm(8px) | md(16px) | lg(24px) | xl(32px) | 2xl(48px) | full(100%) | auto",
+          "pattern": ".right-{scale}"
+        },
+        "inset": {
+          "allSides": {
+            "scale": "0 | xs | sm | md | lg | xl | 2xl | full | auto",
+            "pattern": ".inset-{scale}"
+          },
+          "xAxis": {
+            "scale": "0 | sm | md | lg | auto",
+            "pattern": ".inset-x-{scale}"
+          },
+          "yAxis": {
+            "scale": "0 | sm | md | lg | auto",
+            "pattern": ".inset-y-{scale}"
+          }
+        },
+        "zIndex": {
+          ".z-behind": "-1",
+          ".z-base": "0",
+          ".z-raised": "10",
+          ".z-dropdown": "100",
+          ".z-sticky": "200",
+          ".z-overlay": "300",
+          ".z-modal": "400",
+          ".z-toast": "500",
+          ".z-tooltip": "600",
+          ".z-top": "9999",
+          ".z-auto": "auto"
+        },
+        "overflow": {
+          ".overflow-auto": "overflow: auto",
+          ".overflow-hidden": "overflow: hidden",
+          ".overflow-visible": "overflow: visible",
+          ".overflow-scroll": "overflow: scroll",
+          ".overflow-clip": "overflow: clip",
+          ".overflow-x-auto": "overflow-x: auto",
+          ".overflow-x-hidden": "overflow-x: hidden",
+          ".overflow-x-scroll": "overflow-x: scroll",
+          ".overflow-y-auto": "overflow-y: auto",
+          ".overflow-y-hidden": "overflow-y: hidden",
+          ".overflow-y-scroll": "overflow-y: scroll"
+        },
+        "display": {
+          ".block": "display: block",
+          ".inline": "display: inline",
+          ".inline-block": "display: inline-block",
+          ".hidden": "display: none",
+          ".contents": "display: contents"
+        },
+        "visibility": {
+          ".visible": "visibility: visible",
+          ".invisible": "visibility: hidden"
+        },
+        "float": {
+          ".float-left": "float: left",
+          ".float-right": "float: right",
+          ".float-none": "float: none",
+          ".clearfix": "::after pseudo-element clears float"
+        },
+        "patterns": {
+          ".abs-center": "Absolutely centers an element (top:50%, left:50%, transform:translate(-50%,-50%))",
+          ".sticky-top": "Sticks to top of viewport (position:sticky, top:0, z-index:200)",
+          ".overlay": "Fixed full-screen overlay (position:fixed, inset:0, z-index:300, backdrop-filter:blur(2px))",
+          ".abs-fill": "Fills parent absolutely (position:absolute, inset:0)"
+        }
+      }
+    },
+    "size": {
+      "width": {
+        "file": "css/size/width.css",
+        "description": "Percentage widths from 10% to 100%, viewport width, and content-sizing helpers.",
+        "classes": {
+          "percentage": {
+            ".w10": "10%",
+            ".w20": "20%",
+            ".w25": "25%",
+            ".w30": "30%",
+            ".w33": "33.333%",
+            ".w40": "40%",
+            ".w50": "50%",
+            ".w60": "60%",
+            ".w66": "66.666%",
+            ".w70": "70%",
+            ".w75": "75%",
+            ".w80": "80%",
+            ".w90": "90%",
+            ".w100": "100%"
+          },
+          "viewport": {
+            ".w100vw": "100vw"
+          },
+          "extras": {
+            ".w-auto": "auto",
+            ".w-full": "100%",
+            ".w-fit": "fit-content",
+            ".w-max": "max-content",
+            ".w-min": "min-content"
+          },
+          "minMax": {
+            ".min-w-0": "0",
+            ".min-w-full": "100%",
+            ".max-w-full": "100%",
+            ".max-w-none": "none"
+          }
+        }
+      },
+      "height": {
+        "file": "css/size/height.css",
+        "description": "Percentage heights from 10% to 100%, viewport height, and content-sizing helpers.",
+        "classes": {
+          "percentage": {
+            ".h10": "10%",
+            ".h20": "20%",
+            ".h25": "25%",
+            ".h30": "30%",
+            ".h33": "33.333%",
+            ".h40": "40%",
+            ".h50": "50%",
+            ".h60": "60%",
+            ".h66": "66.666%",
+            ".h70": "70%",
+            ".h75": "75%",
+            ".h80": "80%",
+            ".h90": "90%",
+            ".h100": "100%"
+          },
+          "viewport": {
+            ".h100vh": "100vh"
+          },
+          "extras": {
+            ".h-auto": "auto",
+            ".h-full": "100%",
+            ".h-fit": "fit-content",
+            ".h-max": "max-content",
+            ".h-min": "min-content"
+          },
+          "minMax": {
+            ".min-h-0": "0",
+            ".min-h-full": "100%",
+            ".min-h-screen": "100vh",
+            ".max-h-full": "100%",
+            ".max-h-none": "none"
+          }
+        }
+      },
+      "boxSizing": {
+        "file": "css/size/box.css",
+        "description": "Box-sizing utilities.",
+        "classes": {
+          ".bs-border-box": "box-sizing: border-box",
+          ".bs-content-box": "box-sizing: content-box"
+        }
+      }
+    },
+    "scrollbar": {
+      "file": "css/scrollbar/scrollbar.css",
+      "description": "Controls scrollbar width/height and border-radius. Colour is applied separately via theme utilities. Supports Webkit (Chrome/Edge/Safari) and Firefox.",
+      "note": "Pair with a theme colour utility (e.g. util-scrollbar) for full styling.",
+      "classes": {
+        ".scrollbar-sm": "4px wide/tall — Firefox: thin",
+        ".scrollbar-md": "8px wide/tall — Firefox: thin (default)",
+        ".scrollbar-lg": "12px wide/tall — Firefox: auto",
+        ".scrollbar-none": "Hidden scrollbar — keeps scroll functionality, no visible bar"
+      }
+    },
+    "cursor": {
+      "file": "css/cursor/cursor.css",
+      "description": "5 essential mouse pointer cursor utilities.",
+      "classes": {
+        ".cursor-default": "Standard arrow",
+        ".cursor-pointer": "Hand pointer — for links and buttons",
+        ".cursor-text": "I-beam — for text input areas",
+        ".cursor-move": "Four-way arrow — for draggable elements",
+        ".cursor-disabled": "Circle-slash (not-allowed) — for blocked actions"
+      }
+    },
+    "icon": {
+      "file": "css/icon/icon.css",
+      "description": "Inline SVG icon base class, rotation helpers, and a background-image fit helper.",
+      "classes": {
+        "base": {
+          ".ks-icon": "1em × 1em inline-block SVG icon; stroke:currentColor, fill:none, stroke-width:2, vertical-align:middle"
+        },
+        "rotate": {
+          ".ks-icon.rotate-0": "0deg",
+          ".ks-icon.rotate-45": "45deg",
+          ".ks-icon.rotate-90": "90deg",
+          ".ks-icon.rotate-135": "135deg",
+          ".ks-icon.rotate-180": "180deg",
+          ".ks-icon.rotate-225": "225deg",
+          ".ks-icon.rotate-270": "270deg",
+          ".ks-icon.rotate-315": "315deg"
+        },
+        "fit": {
+          ".icon-fit": "For icons set as CSS background-image: no-repeat, centered, background-size:100% 100%. Set width/height separately. Has no effect on inline <svg>."
+        }
+      }
+    },
+    "inherit": {
+      "file": "css/inherit/inherit.css",
+      "description": "Inherit utilities, plus a global rule making button/input/select/textarea inherit font and color.",
+      "classes": {
+        ".font-inherit": "font: inherit",
+        ".text-inherit": "color: inherit",
+        ".line-inherit": "line-height: inherit",
+        ".bg-inherit": "background: inherit",
+        ".bg-color-inherit": "background-color: inherit",
+        ".box-inherit": "box-sizing: inherit",
+        ".cursor-inherit": "cursor: inherit"
+      },
+      "globalRules": {
+        "button, input, select, textarea": "font: inherit; color: inherit"
+      }
+    },
+    "util": {
+      "file": "css/util/util.css",
+      "description": "General-purpose utilities: background, outline, user-select, list, state, opacity, object-fit, aspect-ratio, and screen-reader helpers.",
+      "classes": {
+        "backgroundRepeat": {
+          ".bg-repeat": "repeat",
+          ".bg-no-repeat": "no-repeat",
+          ".bg-repeat-x": "repeat-x",
+          ".bg-repeat-y": "repeat-y"
+        },
+        "backgroundPosition": {
+          ".bg-center": "center",
+          ".bg-top": "top",
+          ".bg-bottom": "bottom",
+          ".bg-left": "left",
+          ".bg-right": "right",
+          ".bg-top-left": "top left",
+          ".bg-top-right": "top right",
+          ".bg-bottom-left": "bottom left",
+          ".bg-bottom-right": "bottom right"
+        },
+        "backgroundSize": {
+          ".bg-auto": "auto",
+          ".bg-cover": "cover",
+          ".bg-contain": "contain"
+        },
+        "outline": {
+          ".outline-none": "outline: none",
+          ".outline-0": "outline: 0"
+        },
+        "userSelect": {
+          ".select-none": "none",
+          ".select-text": "text",
+          ".select-all": "all",
+          ".select-auto": "auto"
+        },
+        "list": {
+          ".ls-none": "list-style:none + margin:0 + padding:0"
+        },
+        "state": {
+          ".disabled": "opacity:0.6 + cursor:not-allowed",
+          ".pointer-none": "pointer-events: none"
+        },
+        "opacity": {
+          ".opacity-0": "0",
+          ".opacity-25": "0.25",
+          ".opacity-50": "0.5",
+          ".opacity-75": "0.75",
+          ".opacity-100": "1"
+        },
+        "objectFit": {
+          ".object-cover": "cover",
+          ".object-contain": "contain",
+          ".object-fill": "fill",
+          ".object-none": "none",
+          ".object-scale-down": "scale-down"
+        },
+        "aspectRatio": {
+          ".aspect-auto": "auto",
+          ".aspect-square": "1 / 1",
+          ".aspect-video": "16 / 9"
+        },
+        "accessibility": {
+          ".sr-only": "Visually hidden but still read by screen readers"
+        }
+      }
+    }
+  },
+  "usageNotes": ["Import css-pack.min.css (minified bundle) for production, css-pack.css for the readable flattened bundle, or pack.css (@import list) for source.", "Run \"npm run minify\" from the scripts folder after editing any CSS to regenerate css-pack.css and css-pack.min.css.", "All classes are stateless utility classes — combine freely on any element.", "Design tokens (CSS variables) can be overridden at :root or any scope to theme components.", "Colour utilities (.util-*) are provided by the separate theme pack (theme/theme-pack.min.css).", "The flex combo classes (.flex-center, .inline-flex-center, .flex-between, .flex-end) shortcut the most common patterns.", "Use .abs-center, .sticky-top, .overlay, .abs-fill for the most common position patterns without writing custom CSS.", "Use .mx-auto with a width class (e.g. .w50) to centre a block element. Padding has no auto variant.", ".icon-fit only applies to elements that use a CSS background-image; give the element an explicit width and height."],
+  "resolvedFile": "css/css-pack.css"
+}
